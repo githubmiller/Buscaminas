@@ -4,8 +4,16 @@ package vista;
 import modelo.Tablero;
 import modelo.Casilla;
 
+/**
+ * Se encarga de mostrar el tablero de Buscaminas y su estado actual en la
+ * consola. No contiene la lógica del juego.
+ */
 public class VistaConsola {
-
+	/**
+	 * Representa visualmente el tablero, mostrando las casillas descubiertas, las
+	 * banderas y las casillas ocultas.
+	 * @param tablero El objeto Tablero que contiene el estado del juego.
+	 */
 	public void mostrarTablero(Tablero tablero) {
 
 		// Encabezado de las columnas

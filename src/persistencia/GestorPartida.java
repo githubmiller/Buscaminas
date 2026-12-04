@@ -10,25 +10,19 @@ import modelo.Tablero;
 
 public class GestorPartida {
 
-    public static void guardar(Tablero tablero, String archivo)
-            throws IOException {
+	public static void guardar(Tablero tablero, String archivo) throws IOException {
 
-        ObjectOutputStream salida =
-                new ObjectOutputStream(new FileOutputStream(archivo));
+		try (ObjectOutputStream salida = new ObjectOutputStream(new FileOutputStream(archivo))) {
 
-        salida.writeObject(tablero);
-        salida.close();
-    }
+			salida.writeObject(tablero);
+		}
+	}
 
-    public static Tablero cargar(String archivo)
-            throws IOException, ClassNotFoundException {
+	public static Tablero cargar(String archivo) throws IOException, ClassNotFoundException {
 
-        ObjectInputStream entrada =
-                new ObjectInputStream(new FileInputStream(archivo));
+		try (ObjectInputStream entrada = new ObjectInputStream(new FileInputStream(archivo))) {
 
-        Tablero tablero = (Tablero) entrada.readObject();
-        entrada.close();
-
-        return tablero;
-    }
+			return (Tablero) entrada.readObject();
+		}
+	}
 }

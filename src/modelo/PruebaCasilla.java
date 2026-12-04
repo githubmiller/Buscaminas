@@ -4,11 +4,24 @@ package modelo;
 import excepciones.CasillaYaDescubiertaException;
 import vista.VistaConsola;
 
+/**
+ * Clase utilizada para realizar pruebas manuales del funcionamiento del tablero
+ * y sus casillas.
+ */
 public class PruebaCasilla {
+	/**
+	 * Ejecuta una prueba manual de creación del tablero, colocación de minas y
+	 * descubrimiento de casillas.
+	 *
+	 * @param args argumentos recibidos desde la línea de comandos.
+	 * @throws CasillaYaDescubiertaException si se intenta descubrir una casilla que
+	 *                                       ya fue descubierta.
+	 */
+	public static void main(String[] args) throws CasillaYaDescubiertaException {
+		ElementoJuego elemento = new Casilla();
 
-	public static void main(String[] args)
-	        throws CasillaYaDescubiertaException {
-
+		System.out.println("PRUEBA DE HERENCIA Y POLIMORFISMO");
+		elemento.mostrarInformacion();
 		// 1. Crear el tablero
 		Tablero tablero = new Tablero();
 

@@ -1,8 +1,15 @@
 package modelo;
 
+import org.junit.jupiter.api.Test;
+import static org.junit.jupiter.api.Assertions.*;
 import excepciones.CasillaYaDescubiertaException;
 import java.util.Random;
 
+/**
+ * Administra el tablero de Buscaminas de 10x10. Se encarga de colocar las
+ * minas, calcular las adyacencias, descubrir casillas, colocar banderas y
+ * comprobar la victoria.
+ */
 public class Tablero implements java.io.Serializable {
 	private static final long serialVersionUID = 1L;
 	private Random random = new Random();
@@ -24,6 +31,7 @@ public class Tablero implements java.io.Serializable {
 		}
 	}
 
+	/** Descubre recursivamente las casillas vacías adyacentes. */
 	public void descubrirCasillasVacias(int fila, int columna) {
 
 		for (int f = fila - 1; f <= fila + 1; f++) {
@@ -47,13 +55,24 @@ public class Tablero implements java.io.Serializable {
 		}
 	}
 
+	/** Devuelve la casilla ubicada en la fila y columna indicadas. */
 	public Casilla obtenerCasilla(int fila, int columna) {
 		return casillas[fila][columna];
 	}
 
+	/** Distribuye aleatoriamente las diez minas del juego. */
 	public void colocarMinas() {
 
 		int minasColocadas = 0;
+
+		for (int fila = 0; fila < 10; fila++) {
+			for (int columna = 0; columna < 10; columna++) {
+
+				if (casillas[fila][columna].isTieneMina()) {
+					minasColocadas++;
+				}
+			}
+		}
 
 		while (minasColocadas < TOTAL_MINAS) {
 
@@ -70,6 +89,7 @@ public class Tablero implements java.io.Serializable {
 		}
 	}
 
+	/** Calcula las minas que rodean cada casilla, incluyendo diagonales. */
 	public void calcularMinasAdyacentes() {
 
 		for (int fila = 0; fila < 10; fila++) {
@@ -105,6 +125,7 @@ public class Tablero implements java.io.Serializable {
 		}
 	}
 
+	/** Descubre una casilla y lanza una excepción si ya estaba descubierta. */
 	public void descubrirCasilla(int fila, int columna) throws CasillaYaDescubiertaException {
 
 		if (casillas[fila][columna].isDescubierta()) {
@@ -116,6 +137,7 @@ public class Tablero implements java.io.Serializable {
 		casillas[fila][columna].setDescubierta(true);
 	}
 
+	/** Coloca o retira una bandera en una casilla no descubierta. */
 	public void alternarBandera(int fila, int columna) {
 
 		Casilla casilla = casillas[fila][columna];
@@ -127,6 +149,7 @@ public class Tablero implements java.io.Serializable {
 		}
 	}
 
+	/** Comprueba si todas las casillas sin minas fueron descubiertas. */
 	public boolean hayVictoria() {
 		for (int fila = 0; fila < 10; fila++) {
 			for (int columna = 0; columna < 10; columna++) {
@@ -140,6 +163,28 @@ public class Tablero implements java.io.Serializable {
 		}
 
 		return true;
+	}
+
+	@Test
+	public void colocarMinasDosVecesMantieneDiezMinas() {
+
+		Tablero tablero = new Tablero();
+
+		tablero.colocarMinas();
+		tablero.colocarMinas();
+
+		int contador = 0;
+
+		for (int fila = 0; fila < 10; fila++) {
+			for (int columna = 0; columna < 10; columna++) {
+
+				if (tablero.obtenerCasilla(fila, columna).isTieneMina()) {
+					contador++;
+				}
+			}
+		}
+
+		assertEquals(10, contador);
 	}
 
 }
